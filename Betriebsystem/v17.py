@@ -248,7 +248,7 @@ def tock():
 ############################################################################################################################################################################################
 def get_weather():
     global root
-    API_key = '4a36f918c0b46c90922ed2342bfb034d'
+    API_key = 'YOUR_API_KEY_HERE'
     url = f'http://api.openweathermap.org/data/2.5/forecast?q=Innsbruck,Austria&appid={API_key}'
     response = requests.get(url)
     weather = json.loads(response.text)
