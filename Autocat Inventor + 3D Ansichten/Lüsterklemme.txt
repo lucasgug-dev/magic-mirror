@@ -1,0 +1,17 @@
+﻿"Symbol";"Value";"Unit";
+"SUPPLIER_NAME";"RS Components";"";
+"TraceParts.PartVersion";"1.0.6";"";
+"SUPPLIER";"TE Connectivity";"";
+"TraceParts.PartStatus";"Published";"";
+"TraceParts.PartNumber";"10-23082019-082097";"";
+"TraceParts.PartLanguage";"de";"";
+"DESIGN";"TE Connectivity Lüsterklemme 10-polig, Raster 8mm, 26 → 12 AWG";"";
+"TraceParts.InstanceId";"10-23082019-082097O5NCILXFE7CP5OH724XZ7BC6";"";
+"TraceParts.PartTitle";"TE Connectivity Lüsterklemme 10-polig, Raster 8mm, 26 → 12 AWG";"";
+"REFERENCE";"1-1776293-0";"";
+"Buy_Now";"https://uk.rs-online.com/web/p/products/7822816?cm_mmc=en-ds-_-mcad-_-traceparts-_-7822816'";"";
+"TRACEPARTS";"TRACEPARTS";"";
+"TraceParts.PartStatusId";"";"";
+"rs_stock_number";"7822816";"";
+"TraceParts.ClassPath";"RS_COMPONENTS:10-23082019-082097";"";
+"allied_stock_number";"70088781";"";

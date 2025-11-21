@@ -1,0 +1,10 @@
+0 Daumen_Hoch
+1 Daumen_Runter
+2 Daumen+Kleiner_Finger
+3 L
+4 Mittelfinger
+5 O
+6 OK
+7 Peace
+8 Rock
+9 W
