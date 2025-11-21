@@ -2,6 +2,7 @@
 This was one of our **very first real projects**, created when we were still students at HTL and had only basic programming knowledge.  
 The implementation reflects the level of experience we had at that time.  
 All original documentation, comments and structure are in **German**, because the diploma project was written entirely in German.
+
 For a complete overview of the project, please refer to the file Gugerbauer_Mumelter.pdf.
 ---
 
