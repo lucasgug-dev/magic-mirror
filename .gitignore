@@ -1,0 +1,12 @@
+# Ignore local env files and credentials
+.env
+/.env
+token.json
+Betriebsystem/credentials.json
+# Python
+__pycache__/
+*.py[cod]
+venv/
+env/
+/.idea/
+/.vscode/
