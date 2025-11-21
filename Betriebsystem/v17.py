@@ -6,6 +6,8 @@ import json #Imports the JSON module
 from time import sleep #Imports the sleep function
 import os #Imports the operating system
 import os.path #Imports the path to the operating system
+from dotenv import load_dotenv
+load_dotenv()
 import datetime #Imports the date and time
 import tkinter as tk #Imports the tkinter module
 from tkinter import * #Imports the tkinter module
@@ -53,6 +55,13 @@ next_index = 0 # value at start
 thumpb_down_required = 5
 thumpb_down_count = 0
 Abmelden = False
+
+# Load sensitive configuration from environment (no secrets in source)
+OPENWEATHER_API_KEY = os.environ.get('OPENWEATHER_API_KEY')
+OPENWEATHER_LOCATION = os.environ.get('OPENWEATHER_LOCATION', 'Innsbruck,Austria')
+RSS_FEED_URL = os.environ.get('RSS_FEED_URL')
+GOOGLE_CREDENTIALS_FILE = os.environ.get('GOOGLE_CREDENTIALS_FILE', 'credentials.json')
+GOOGLE_TOKEN_FILE = os.environ.get('GOOGLE_TOKEN_FILE', 'token.json')
 
 # Anzahl der Erkennungen, die erforderlich sind, um sich anzumelden
 NUM_RECOGNITIONS_REQUIRED = 5
@@ -142,18 +151,18 @@ def get_calendar_events():
     # Richten Sie Anmeldeinformationen für die Google Kalender-API ein und erhalten Sie Ereignisse
     creds = None
     # The file token.json stores the user's access and refresh tokens, and is
-    if os.path.exists('token.json'):
-        creds = Credentials.from_authorized_user_file('token.json', SCOPES)
+    if os.path.exists(GOOGLE_TOKEN_FILE):
+        creds = Credentials.from_authorized_user_file(GOOGLE_TOKEN_FILE, SCOPES)
     # If there are no (valid) credentials available, let the user log in.
     if not creds or not creds.valid:
         if creds and creds.expired and creds.refresh_token:
             creds.refresh(Request())
         else:
             flow = InstalledAppFlow.from_client_secrets_file(
-                'credentials.json', SCOPES)
+                GOOGLE_CREDENTIALS_FILE, SCOPES)
             creds = flow.run_local_server(port=0)
         # Save the credentials for the next run
-        with open('token.json', 'w') as token:
+        with open(GOOGLE_TOKEN_FILE, 'w') as token:
             token.write(creds.to_json())
 
     try:
@@ -248,8 +257,11 @@ def tock():
 ############################################################################################################################################################################################
 def get_weather():
     global root
-    API_key = 'YOUR_API_KEY_HERE'
-    url = f'http://api.openweathermap.org/data/2.5/forecast?q=Innsbruck,Austria&appid={API_key}'
+    # Use environment-configured OpenWeather key and location
+    if not OPENWEATHER_API_KEY:
+        print("OpenWeather API key not set. Skipping weather fetch.")
+        return
+    url = f'http://api.openweathermap.org/data/2.5/forecast?q={OPENWEATHER_LOCATION}&appid={OPENWEATHER_API_KEY}'
     response = requests.get(url)
     weather = json.loads(response.text)
 
@@ -329,7 +341,10 @@ def Datum():
 #This function iterates over the news headlines. Iteration is the news number, 'itemlist' brings out only the title.
 def newsheader():
         # takes in the news feed and creates a list of the news titles
-    url = 'https://rss.app/feeds/gBegUHhJRIpmsZl8.xml'
+    if not RSS_FEED_URL:
+        print("RSS feed URL not configured. Skipping news header.")
+        return
+    url = RSS_FEED_URL
     d = feedparser.parse(url)
     news = list()
 
